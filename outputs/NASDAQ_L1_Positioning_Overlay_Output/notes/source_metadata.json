@@ -1,0 +1,26 @@
+{
+  "mode": "local_real",
+  "taq_path": "E:\\Data_HFT\\Input\\Flow_Positioning_HFT_Input\\Intraday Indicators by WRDS\\all\\TAQ.csv.gz",
+  "source_files": [
+    {
+      "source_path": "E:\\Data_HFT\\Input\\Flow_Positioning_HFT_Input\\Intraday Indicators by WRDS\\all\\TAQ.csv.gz",
+      "archive_member": "TAQ.csv.gz",
+      "schema": "wrds_intraday_indicators",
+      "rows": 420
+    }
+  ],
+  "sample_months": 36,
+  "universe_size": 5,
+  "sample_start": "2026-03-02",
+  "sample_end": "2026-06-29",
+  "n_rows": 415,
+  "n_symbols": 5,
+  "symbols_head": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "MSFT",
+    "NVDA"
+  ],
+  "source_note": "quote-aware TAQ symbol-day panel with spreads, depth, realized spread, price impact, and intraday volatility"
+}

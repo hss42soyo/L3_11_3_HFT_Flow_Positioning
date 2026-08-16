@@ -1,0 +1,2 @@
+mode,sample_start,sample_end,oos_periods,crowding_sources,baseline_mode,delta_ce,p_win,delta_es95,turnover_diff,breach_diff,max_drawdown_diff,placebo_delta_ce,delay0_delta_ce,selected_slope_median,selected_threshold_median,recommendation
+local_real,2026-03-02,2026-06-29,83,"TAQ order-flow imbalance, spreads, depth, and price-impact fragility state",liquidity-scaled market-making inventory budget,-0.3167695224228271,0.0,0.42058121795454495,1.3796006103523482,0.0,-0.20110733131123526,-0.041963250065961244,-0.34799560952314623,0.25,1.5,Keep B

@@ -1,0 +1,21 @@
+{
+  "taq_path": "E:\\Data_HFT\\Input\\Flow_Positioning_HFT_Input\\Intraday Indicators by WRDS\\all\\TAQ.csv.gz",
+  "source_signature": [
+    {
+      "path": "E:\\Data_HFT\\Input\\Flow_Positioning_HFT_Input\\Intraday Indicators by WRDS\\all\\TAQ.csv.gz",
+      "bytes": 122170,
+      "mtime": 1786813405.2711196
+    }
+  ],
+  "source_files": [
+    {
+      "source_path": "E:\\Data_HFT\\Input\\Flow_Positioning_HFT_Input\\Intraday Indicators by WRDS\\all\\TAQ.csv.gz",
+      "archive_member": "TAQ.csv.gz",
+      "schema": "wrds_intraday_indicators",
+      "rows": 420
+    }
+  ],
+  "rows": 420,
+  "min_date": "2026-03-02",
+  "max_date": "2026-06-30"
+}

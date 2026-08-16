@@ -1,0 +1,37 @@
+[
+  {
+    "filename": "fig_11x_flow_positioning_crowding.svg",
+    "caption": "Figure 1. TAQ fragility state and the bounded inventory multiplier for the market-making overlay.",
+    "paragraph": "This figure shows the live control variable. One-sided flow, wider quotes, thinner depth, and larger price impact raise the TAQ fragility state, and the overlay responds by shrinking inventory budgets rather than pretending to discover a direct queue-level alpha."
+  },
+  {
+    "filename": "fig_11x_flow_positioning_mechanism.svg",
+    "caption": "Figure 2. Binned mechanism check: TAQ fragility versus next-day realized spread and next-day price impact.",
+    "paragraph": "This is the TAQ-native mechanism check. A useful market-making control state should coincide with weaker spread capture and stronger adverse selection once the market becomes one-sided and depth thins out."
+  },
+  {
+    "filename": "fig_11x_flow_positioning_backtest.svg",
+    "caption": "Figure 3. Out-of-sample wealth comparison for Strategy A, Strategy B, and the turnover-matched placebo.",
+    "paragraph": "The comparison is still apples-to-apples. The overlay, the baseline, and the placebo all use the same TAQ liquidity budget, the same turnover caps, and the same spread-impact accounting, so any difference comes from the fragility overlay rather than hidden benchmark drift."
+  },
+  {
+    "filename": "fig_11x_flow_positioning_distribution.svg",
+    "caption": "Figure 4. Bootstrap distribution of total incremental net P&L from the TAQ fragility overlay.",
+    "paragraph": "The governance object is still a distribution, not a point estimate. This figure shows whether the TAQ-native overlay improves market-making outcomes often enough once spread capture, adverse selection, turnover, and path dependence are propagated through the bootstrap."
+  },
+  {
+    "filename": "fig_11x_flow_positioning_delay_decay.svg",
+    "caption": "Figure 5. Delay-decay diagnostics for the TAQ fragility overlay.",
+    "paragraph": "A legitimate intraday control state should lose value when the state is made stale. If extra delay improved the overlay, the state would be acting like noise or a disguised cost proxy instead of a market-making control signal."
+  },
+  {
+    "filename": "fig_11x_flow_positioning_stress.svg",
+    "caption": "Figure 6. Stress summary for the TAQ fragility overlay across the named market-making failure modes.",
+    "paragraph": "This is the real governance scorecard for the HFT-native rewrite. A positive base case is not enough if the overlay falls apart once spreads widen, depth vanishes, volatility jumps, or adverse selection becomes more convex."
+  },
+  {
+    "filename": "fig_11x_flow_positioning_fast_state.svg",
+    "caption": "Figure 7. Inventory and quote-width controls implied by the TAQ fragility overlay.",
+    "paragraph": "This is the concrete HFT control output. The TAQ state does not serve as a queue-position forecast; it tells the desk when to tolerate less inventory and when to widen quotes because spread capture is more likely to turn into adverse selection."
+  }
+]

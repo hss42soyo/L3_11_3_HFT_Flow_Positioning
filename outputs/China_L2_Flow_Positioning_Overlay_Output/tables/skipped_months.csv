@@ -1,0 +1,97 @@
+bucket,month,stage,reason
+top50,202001,l2,empty bars
+top50,202002,l2,empty bars
+top50,202003,l2,empty bars
+top50,202004,l2,empty bars
+top50,202005,l2,empty bars
+top50,202006,l2,empty bars
+top50,202007,l2,empty bars
+top50,202008,l2,empty bars
+top50,202009,l2,empty bars
+top50,202010,l2,empty bars
+top50,202011,l2,empty bars
+top50,202012,l2,empty bars
+top50,202507,l2,empty bars
+top50,202508,l2,empty bars
+top50,202509,l2,empty bars
+top50,202510,l2,empty bars
+top50,202511,l2,empty bars
+top50,202512,l2,empty bars
+bottom50,201801,l2,empty bars
+bottom50,201802,l2,empty bars
+bottom50,201803,l2,empty bars
+bottom50,201804,l2,empty bars
+bottom50,201805,l2,empty bars
+bottom50,201806,l2,empty bars
+bottom50,201807,l2,empty bars
+bottom50,201808,l2,empty bars
+bottom50,201809,l2,empty bars
+bottom50,201810,l2,empty bars
+bottom50,201811,l2,empty bars
+bottom50,201812,l2,empty bars
+bottom50,201901,l2,empty bars
+bottom50,201902,l2,empty bars
+bottom50,201903,l2,empty bars
+bottom50,201904,l2,empty bars
+bottom50,201905,l2,empty bars
+bottom50,201906,l2,empty bars
+bottom50,202101,l2,empty bars
+bottom50,202102,l2,empty bars
+bottom50,202103,l2,empty bars
+bottom50,202104,l2,empty bars
+bottom50,202105,l2,empty bars
+bottom50,202106,l2,empty bars
+bottom50,202301,l2,empty bars
+bottom50,202302,l2,empty bars
+bottom50,202303,l2,empty bars
+bottom50,202304,l2,empty bars
+bottom50,202305,l2,empty bars
+bottom50,202306,l2,empty bars
+top50,202001,tick,empty tick bars
+top50,202002,tick,empty tick bars
+top50,202003,tick,empty tick bars
+top50,202004,tick,empty tick bars
+top50,202005,tick,empty tick bars
+top50,202006,tick,empty tick bars
+top50,202007,tick,empty tick bars
+top50,202008,tick,empty tick bars
+top50,202009,tick,empty tick bars
+top50,202010,tick,empty tick bars
+top50,202011,tick,empty tick bars
+top50,202012,tick,empty tick bars
+top50,202507,tick,empty tick bars
+top50,202508,tick,empty tick bars
+top50,202509,tick,empty tick bars
+top50,202510,tick,empty tick bars
+top50,202511,tick,empty tick bars
+top50,202512,tick,empty tick bars
+bottom50,201801,tick,empty tick bars
+bottom50,201802,tick,empty tick bars
+bottom50,201803,tick,empty tick bars
+bottom50,201804,tick,empty tick bars
+bottom50,201805,tick,empty tick bars
+bottom50,201806,tick,empty tick bars
+bottom50,201807,tick,empty tick bars
+bottom50,201808,tick,empty tick bars
+bottom50,201809,tick,empty tick bars
+bottom50,201810,tick,empty tick bars
+bottom50,201811,tick,empty tick bars
+bottom50,201812,tick,empty tick bars
+bottom50,201901,tick,empty tick bars
+bottom50,201902,tick,empty tick bars
+bottom50,201903,tick,empty tick bars
+bottom50,201904,tick,empty tick bars
+bottom50,201905,tick,empty tick bars
+bottom50,201906,tick,empty tick bars
+bottom50,202101,tick,empty tick bars
+bottom50,202102,tick,empty tick bars
+bottom50,202103,tick,empty tick bars
+bottom50,202104,tick,empty tick bars
+bottom50,202105,tick,empty tick bars
+bottom50,202106,tick,empty tick bars
+bottom50,202301,tick,empty tick bars
+bottom50,202302,tick,empty tick bars
+bottom50,202303,tick,empty tick bars
+bottom50,202304,tick,empty tick bars
+bottom50,202305,tick,empty tick bars
+bottom50,202306,tick,empty tick bars
