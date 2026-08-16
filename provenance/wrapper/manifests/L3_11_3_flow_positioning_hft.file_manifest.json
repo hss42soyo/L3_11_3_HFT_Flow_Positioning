@@ -1,0 +1,79 @@
+{
+  "manifest_version": "2026-06-02.file-manifest.v1",
+  "generated_at_utc": "2026-06-02T13:37:11.765682+00:00",
+  "scope": "canonical_l3_notebook",
+  "num": "11.3",
+  "project": "Flow and Positioning-Based Factor Forecasts for High Frequency Trading (HFT)",
+  "notebook_path": "D:\\dev\\ECR Capital Management\\Book2\\repo\\examples\\Chapter 11\\Flow and Positioning-Based Factor Forecasts for High Frequency Trading (HFT)\\notebooks\\L3_11_3_flow_positioning_hft.ipynb",
+  "project_root": "D:\\dev\\ECR Capital Management\\Book2\\repo\\examples\\Chapter 11\\Flow and Positioning-Based Factor Forecasts for High Frequency Trading (HFT)",
+  "execution_status": {
+    "status": "unknown",
+    "blocker": "",
+    "source_report": ""
+  },
+  "commands": {
+    "public_or_sample": [
+      [
+        "C:\\ProgramData\\anaconda3\\python.exe",
+        "D:\\dev\\ECR Capital Management\\Book2\\repo\\examples\\Chapter 11\\Flow and Positioning-Based Factor Forecasts for High Frequency Trading (HFT)\\run_example.py",
+        "--output-dir",
+        "D:\\dev\\ECR Capital Management\\Book2\\repo\\examples\\Chapter 11\\Flow and Positioning-Based Factor Forecasts for High Frequency Trading (HFT)\\outputs\\notebook_public"
+      ]
+    ],
+    "private_or_internal": [
+      [
+        "C:\\ProgramData\\anaconda3\\python.exe",
+        "D:\\dev\\ECR Capital Management\\Book2\\repo\\examples\\Chapter 11\\Flow and Positioning-Based Factor Forecasts for High Frequency Trading (HFT)\\run_example.py",
+        "--output-dir",
+        "D:\\dev\\ECR Capital Management\\Book2\\repo\\examples\\Chapter 11\\Flow and Positioning-Based Factor Forecasts for High Frequency Trading (HFT)\\outputs\\notebook_private",
+        "--run-live-taq"
+      ]
+    ]
+  },
+  "required_files": [
+    {
+      "path": "D:\\dev\\ECR Capital Management\\Book2\\repo\\examples\\Chapter 11\\Flow and Positioning-Based Factor Forecasts for High Frequency Trading (HFT)\\run_example.py",
+      "role": "command_referenced_source|entrypoint",
+      "required": true,
+      "exists": true,
+      "kind": "file",
+      "bytes": 10623
+    },
+    {
+      "path": "D:\\dev\\ECR Capital Management\\Book2\\data\\eamples\\per_project_internal_code_data_20260521_194701\\Chapter 11 - Flow and Positioning-Based Factor Forecasts for High Frequency Trading (HFT) - internal code and data.zip",
+      "role": "internal_code_data_package_zip",
+      "required": true,
+      "exists": true,
+      "kind": "file",
+      "bytes": 67589,
+      "note": "Per-project internal code/data packet."
+    },
+    {
+      "path": "D:\\dev\\ECR Capital Management\\Book2\\repo\\examples\\Chapter 11\\Flow and Positioning-Based Factor Forecasts for High Frequency Trading (HFT)\\notebooks\\L3_11_3_flow_positioning_hft.ipynb",
+      "role": "notebook",
+      "required": true,
+      "exists": true,
+      "kind": "file",
+      "bytes": 7692
+    },
+    {
+      "path": "D:\\dev\\ECR Capital Management\\Book2\\repo\\examples\\Chapter 11\\Flow and Positioning-Based Factor Forecasts for High Frequency Trading (HFT)\\flow_positioning_hft_overlay.py",
+      "role": "project_source",
+      "required": true,
+      "exists": true,
+      "kind": "file",
+      "bytes": 99366
+    }
+  ],
+  "required_directories": [
+    {
+      "path": "D:\\dev\\ECR Capital Management\\Book2\\repo\\examples\\Chapter 11\\Flow and Positioning-Based Factor Forecasts for High Frequency Trading (HFT)",
+      "role": "project_root",
+      "required": true,
+      "exists": true,
+      "kind": "directory"
+    }
+  ],
+  "required_environment_variables": [],
+  "minimality_rule": "Includes the notebook, command entry points, project-local source/config/sample-data files reachable from the notebook command path, the per-project internal package zip, and declared private inputs. Excludes outputs, caches, tests, notebook checkpoints, and generated run artifacts."
+}

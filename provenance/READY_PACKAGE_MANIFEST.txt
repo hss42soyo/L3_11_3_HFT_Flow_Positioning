@@ -1,0 +1,9 @@
+Ready package: 11.3 Flow and Positioning-Based Factor Forecasts for HFT
+Source zip: D:\dev\ECR Capital Management\Book2\zip_for_4700\L3_11_3_Flow_and_Positioning-Based_Factor_Forecasts_for_High_Frequency_Trading_distribution.zip
+Internal project source: code/examples/Chapter 11/Flow and Positioning-Based Factor Forecasts for High Frequency Trading (HFT)
+Build run: 20260605_125238_41600
+Project files copied: 3
+Data files copied: 1
+Shared files copied: 19
+Sample files copied: 0
+Outer wrapper files preserved: 4

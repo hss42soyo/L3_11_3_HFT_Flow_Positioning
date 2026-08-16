@@ -1,0 +1,16 @@
+{
+  "mode": "synthetic_fast_public",
+  "delta_ce": 0.09164727915151047,
+  "p_win": 1.0,
+  "delta_es95": 0.08275439910680492,
+  "recommendation": "Use the overlay when the signal can be acted on with same-day latency controls.",
+  "figure_files": [
+    "fig_11x_flow_positioning_crowding.svg",
+    "fig_11x_flow_positioning_mechanism.svg",
+    "fig_11x_flow_positioning_backtest.svg",
+    "fig_11x_flow_positioning_distribution.svg",
+    "fig_11x_flow_positioning_delay_decay.svg",
+    "fig_11x_flow_positioning_stress.svg",
+    "fig_11x_flow_positioning_fast_state.svg"
+  ]
+}
