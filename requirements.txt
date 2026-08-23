@@ -1,5 +1,8 @@
+gzip
+hashlib
+json
+shutil
+pathlib
+matplotlib
 numpy
 pandas
-matplotlib
-scipy
-scikit-learn

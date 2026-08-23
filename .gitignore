@@ -3,3 +3,6 @@ outputs/China_L2_Flow_Positioning_Overlay_Output/tables/china_l2_strategy_bars.p
 outputs/China_L2_Flow_Positioning_Overlay_Output/tables/performance_diagnostics.csv
 outputs/China_L2_Flow_Positioning_Overlay_Output/tables/portfolio_A_vs_B.csv
 outputs/China_L2_Flow_Positioning_Overlay_Output/tables/signal_component_ic.csv
+/.codex_tmp
+/presentation_outputs
+project/notebooks/L3_11_3_china_l2_flow_positioning_overlay copy.ipynb

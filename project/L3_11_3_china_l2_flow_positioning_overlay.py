@@ -76,6 +76,17 @@ USE_ML_EXPECTED_RETURN = True
 EXPECTED_RETURN_RIDGE_ALPHA = 10.0
 EXPECTED_RETURN_MODEL = "weighted_ridge_interactions"
 
+EXPECTED_RETURN_FEATURES = [
+    "flow_z",
+    "depth_imbalance_z",
+    "order_count_imbalance_z",
+    "microprice_z",
+    "spread_bps",
+    "inverse_depth_5",
+    "realized_vol",
+    "fragility_state",
+]
+
 FRAGILITY_THRESHOLD = 1.00
 FRAGILITY_SLOPE = 0.40
 G_MIN = 0.25
@@ -1430,10 +1441,30 @@ feature_bars[["position_A", "position_A_FM", "position_B", "position_A_LS", "pos
 
 
 # %%
-strategy_bars = feature_bars.dropna(subset=["mid_return_next", "spread_bps"]).copy()
-strategy_bars = strategy_bars.loc[strategy_bars["spread_bps"].between(0.0, MAX_SPREAD_BPS)].copy()
-
 STRATEGY_LABELS = ["A", "A_FM", "B", "A_LS", "A_LS_FM", "B_LS", "BH"]
+strategy_base_cols = [
+    "date",
+    "instrument",
+    "bar_time",
+    "mid_return_next",
+    "spread_bps",
+    "fragility_state",
+    "inventory_multiplier_A",
+    "total_depth_5",
+]
+strategy_position_cols = [f"position_{label}" for label in STRATEGY_LABELS]
+strategy_required_cols = strategy_base_cols + strategy_position_cols
+missing_strategy_cols = [col for col in strategy_required_cols if col not in feature_bars.columns]
+if missing_strategy_cols:
+    raise KeyError(f"feature_bars is missing strategy columns: {missing_strategy_cols}")
+
+strategy_mask = (
+    feature_bars["mid_return_next"].notna()
+    & feature_bars["spread_bps"].notna()
+    & feature_bars["spread_bps"].between(0.0, MAX_SPREAD_BPS)
+)
+strategy_bars = feature_bars.loc[strategy_mask, strategy_required_cols].reset_index(drop=True)
+
 for label in STRATEGY_LABELS:
     pos = strategy_bars[f"position_{label}"]
     turnover = pos.groupby(strategy_bars["instrument"]).diff().abs().fillna(pos.abs())
@@ -1566,7 +1597,56 @@ performance_summary = pd.DataFrame(
     ]
 )
 
+def reset_segment_wealth(portfolio_frame: pd.DataFrame, labels: list[str]) -> pd.DataFrame:
+    segment = portfolio_frame.copy()
+    for label in labels:
+        segment[f"wealth_{label}"] = 1.0 + segment[f"net_return_{label}"].fillna(0.0).cumsum()
+    return segment
+
+
+def build_bh_wealth_comparison(portfolio_frame: pd.DataFrame, labels: list[str], sample_name: str) -> pd.DataFrame:
+    rows = []
+    bh = portfolio_frame["wealth_BH"]
+    for label in labels:
+        wealth_col = f"wealth_{label}"
+        if wealth_col not in portfolio_frame.columns:
+            continue
+        diff = portfolio_frame[wealth_col] - bh
+        rows.append(
+            {
+                "sample": sample_name,
+                "strategy": label,
+                "baseline": "BH",
+                "start_time": portfolio_frame["bar_time"].iloc[0],
+                "end_time": portfolio_frame["bar_time"].iloc[-1],
+                "observations": int(diff.notna().sum()),
+                "start_strategy_wealth": float(portfolio_frame[wealth_col].iloc[0]),
+                "start_bh_wealth": float(bh.iloc[0]),
+                "final_strategy_wealth": float(portfolio_frame[wealth_col].iloc[-1]),
+                "final_bh_wealth": float(bh.iloc[-1]),
+                "final_difference_vs_bh": float(diff.iloc[-1]),
+                "max_difference_vs_bh": float(diff.max()),
+                "min_difference_vs_bh": float(diff.min()),
+                "max_abs_difference_vs_bh": float(diff.abs().max()),
+                "mean_difference_vs_bh": float(diff.mean()),
+                "pct_time_above_bh": float(diff.gt(0.0).mean()),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+in_sample_portfolio = reset_segment_wealth(
+    portfolio.loc[portfolio["bar_time"].le(calibration_train_end)],
+    STRATEGY_LABELS,
+)
+in_sample_wealth_vs_bh_summary = build_bh_wealth_comparison(
+    in_sample_portfolio,
+    STRATEGY_LABELS,
+    "in_sample",
+)
+
 display(performance_summary)
+display(in_sample_wealth_vs_bh_summary)
 
 fig, axes = plt.subplots(4, 1, figsize=(12, 11), sharex=True)
 for label in STRATEGY_LABELS:
@@ -1669,7 +1749,7 @@ display(decision)
 
 
 # %%
-oos_strategy_bars = strategy_bars.loc[strategy_bars["bar_time"] > calibration_train_end].copy()
+oos_strategy_bars = strategy_bars.loc[strategy_bars["bar_time"] > calibration_train_end]
 if oos_strategy_bars.empty:
     raise ValueError("No out-of-sample bars found. Check calibration_train_end and the sample date range.")
 
@@ -1736,6 +1816,12 @@ oos_performance_summary = pd.DataFrame(
     ]
 )
 
+oos_wealth_vs_bh_summary = build_bh_wealth_comparison(
+    oos_portfolio,
+    STRATEGY_LABELS,
+    "out_of_sample",
+)
+
 oos_long_only_row, oos_delta = build_decision_row(oos_portfolio, oos_strategy_bars, "A", "B", "oos_long_only_fragility_input")
 oos_long_only_fm_row, oos_delta_fm = build_decision_row(oos_portfolio, oos_strategy_bars, "A_FM", "B", "oos_long_only_fragility_input_plus_multiplier")
 oos_long_only_multiplier_row, oos_delta_multiplier = build_decision_row(oos_portfolio, oos_strategy_bars, "A_FM", "A", "oos_long_only_multiplier_increment")
@@ -1758,6 +1844,7 @@ print("OOS start:", oos_strategy_bars["bar_time"].min())
 print("OOS end:", oos_strategy_bars["bar_time"].max())
 display(oos_decision)
 display(oos_performance_summary)
+display(oos_wealth_vs_bh_summary)
 
 fig, ax = plt.subplots(figsize=(11, 4.8))
 ax.plot(oos_portfolio["bar_time"], oos_portfolio["wealth_B"], label="B no-fragility baseline", lw=1.2)
@@ -1791,7 +1878,8 @@ mechanism_cols = [
     "delta_net_return_LS_FM",
     "delta_net_return_LS_multiplier",
 ]
-mechanism_source = strategy_bars[mechanism_cols].dropna().copy()
+mechanism_mask = strategy_bars[mechanism_cols].notna().all(axis=1)
+mechanism_source = strategy_bars.loc[mechanism_mask, mechanism_cols].reset_index(drop=True)
 if mechanism_source.empty:
     mechanism = pd.DataFrame()
 else:
@@ -1868,9 +1956,11 @@ oos_daily.to_csv(TABLE_DIR / "oos_daily_A_vs_B.csv", index=False)
 oos_portfolio.to_csv(TABLE_DIR / "oos_portfolio_A_vs_B.csv", index=False)
 oos_performance_diagnostics.to_csv(TABLE_DIR / "oos_performance_diagnostics.csv", index=False)
 oos_performance_summary.to_csv(TABLE_DIR / "oos_performance_summary.csv", index=False)
+oos_wealth_vs_bh_summary.to_csv(TABLE_DIR / "oos_wealth_vs_bh_summary.csv", index=False)
 oos_decision.to_csv(TABLE_DIR / "oos_decision_card.csv", index=False)
 performance_diagnostics.to_csv(TABLE_DIR / "performance_diagnostics.csv", index=False)
 performance_summary.to_csv(TABLE_DIR / "performance_summary.csv", index=False)
+in_sample_wealth_vs_bh_summary.to_csv(TABLE_DIR / "in_sample_wealth_vs_bh_summary.csv", index=False)
 strategy_side_summary.to_csv(TABLE_DIR / "strategy_side_summary.csv", index=False)
 cost_aware_diagnostics.to_csv(TABLE_DIR / "cost_aware_diagnostics.csv", index=False)
 expected_return_model_table.to_csv(TABLE_DIR / "expected_return_model_table.csv", index=False)
@@ -1892,6 +1982,7 @@ pd.DataFrame(skipped_inputs).to_csv(TABLE_DIR / "skipped_months.csv", index=Fals
 
 summary = {
     "decision": decision.to_dict(orient="records"),
+    "in_sample_wealth_vs_bh_summary": in_sample_wealth_vs_bh_summary.to_dict(orient="records"),
     "bootstrap_delta_paths_long_only": delta.tolist(),
     "bootstrap_delta_paths_long_only_fm": delta_fm.tolist(),
     "bootstrap_delta_paths_long_only_multiplier": delta_multiplier.tolist(),
@@ -1900,6 +1991,7 @@ summary = {
     "bootstrap_delta_paths_long_short_multiplier": delta_ls_multiplier.tolist(),
     "bootstrap_delta_paths_vs_buy_hold": delta_vs_bh.tolist(),
     "oos_decision": oos_decision.to_dict(orient="records"),
+    "oos_wealth_vs_bh_summary": oos_wealth_vs_bh_summary.to_dict(orient="records"),
     "oos_bootstrap_delta_paths_long_only": oos_delta.tolist(),
     "oos_bootstrap_delta_paths_long_only_fm": oos_delta_fm.tolist(),
     "oos_bootstrap_delta_paths_long_only_multiplier": oos_delta_multiplier.tolist(),
